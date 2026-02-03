@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,69 +11,77 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-        
+
         body {
             font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
         }
-        
+
         .hero-bg {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
         }
-        
+
         .section-padding {
             padding: 100px 0;
         }
-        
+
         .floating {
             animation: floating 3s ease-in-out infinite;
         }
-        
+
         @keyframes floating {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
         }
-        
+
         .scroll-animation {
             opacity: 0;
             transform: translateY(50px);
             transition: all 0.6s ease-out;
         }
-        
+
         .scroll-animation.visible {
             opacity: 1;
             transform: translateY(0);
         }
-        
+
         .glass-effect {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .fitness-card {
             transition: all 0.3s ease;
             transform-style: preserve-3d;
         }
-        
+
         .fitness-card:hover {
             transform: translateY(-10px) scale(1.02);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
-        
+
         .gradient-text {
             background: linear-gradient(90deg, #ef4444, #f97316, #eab308);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .muscle-icon {
             position: relative;
             display: inline-block;
         }
-        
+
         .muscle-icon::after {
             content: '';
             position: absolute;
@@ -82,24 +91,24 @@
             height: 2px;
             background: linear-gradient(90deg, #ef4444, #f97316);
         }
-        
+
         .progress-bar {
             height: 8px;
             background: #334155;
             border-radius: 4px;
             overflow: hidden;
         }
-        
+
         .progress {
             height: 100%;
             background: linear-gradient(90deg, #ef4444, #f97316);
             border-radius: 4px;
         }
-        
+
         .trainer-card {
             perspective: 1000px;
         }
-        
+
         .trainer-card-inner {
             position: relative;
             width: 100%;
@@ -107,19 +116,20 @@
             transition: transform 0.6s;
             transform-style: preserve-3d;
         }
-        
+
         .trainer-card:hover .trainer-card-inner {
             transform: rotateY(180deg);
         }
-        
-        .trainer-front, .trainer-back {
+
+        .trainer-front,
+        .trainer-back {
             position: absolute;
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
             border-radius: 1rem;
         }
-        
+
         .trainer-back {
             background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
             transform: rotateY(180deg);
@@ -130,6 +140,7 @@
         }
     </style>
 </head>
+
 <body class="bg-gray-900 text-white">
     <!-- Header -->
     <header class="fixed w-full z-50 bg-gray-900/90 backdrop-blur-sm py-4">
@@ -149,6 +160,17 @@
                 <i class="fas fa-bars"></i>
             </button>
         </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden absolute top-full left-0 w-full bg-gray-900 border-t border-gray-800">
+            <ul class="flex flex-col p-4 space-y-4">
+                <li><a href="#home" class="block hover:text-orange-400 transition">Inicio</a></li>
+                <li><a href="#programs" class="block hover:text-orange-400 transition">Programas</a></li>
+                <li><a href="#trainers" class="block hover:text-orange-400 transition">Entrenadores</a></li>
+                <li><a href="#schedule" class="block hover:text-orange-400 transition">Horarios</a></li>
+                <li><a href="#pricing" class="block hover:text-orange-400 transition">Precios</a></li>
+                <li><a href="#contact" class="block hover:text-orange-400 transition">Contacto</a></li>
+            </ul>
+        </div>
     </header>
 
     <!-- Hero Section -->
@@ -163,19 +185,26 @@
                         Únete a nuestro gimnasio premium y comienza tu viaje hacia una vida más saludable y fuerte.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <button class="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                        <button
+                            class="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
                             Comenzar Hoy
                         </button>
-                        <button class="border-2 border-orange-500 text-orange-400 hover:bg-orange-500 hover:text-white font-semibold py-3 px-8 rounded-full transition duration-300">
+                        <button
+                            class="border-2 border-orange-500 text-orange-400 hover:bg-orange-500 hover:text-white font-semibold py-3 px-8 rounded-full transition duration-300">
                             Ver Programas
                         </button>
                     </div>
                 </div>
                 <div class="visual-content flex justify-center">
                     <div class="relative">
-                        <img src="https://placehold.co/400x400/orange/white?text=Fitness+Scene" alt="AI Generated Fitness Scene" class="w-80 h-80 object-cover rounded-full floating">
-                        <div class="absolute -top-6 -right-6 w-40 h-40 bg-gradient-to-r from-yellow-500 to-red-500 rounded-full opacity-80 animate-pulse"></div>
-                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-r from-green-500 to-teal-500 rounded-full opacity-80 animate-bounce"></div>
+                        <img src="https://placehold.co/400x400/orange/white?text=Fitness+Scene"
+                            alt="AI Generated Fitness Scene" class="w-80 h-80 object-cover rounded-full floating">
+                        <div
+                            class="absolute -top-6 -right-6 w-40 h-40 bg-gradient-to-r from-yellow-500 to-red-500 rounded-full opacity-80 animate-pulse">
+                        </div>
+                        <div
+                            class="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-r from-green-500 to-teal-500 rounded-full opacity-80 animate-bounce">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -186,12 +215,13 @@
     <section id="programs" class="section-padding bg-gray-800">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Nuestros <span class="gradient-text">Programas</span></h2>
+                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Nuestros <span
+                        class="gradient-text">Programas</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto mt-6">
                     Diversos programas diseñados para alcanzar tus objetivos fitness
                 </p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Program 1 -->
                 <div class="fitness-card glass-effect p-8 rounded-2xl">
@@ -199,7 +229,8 @@
                         <i class="fas fa-dumbbell"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/blue/white?text=Gym+Interior" alt="Personalized Training" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/blue/white?text=Gym+Interior" alt="Personalized Training"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">Entrenamiento Personalizado</h3>
                     <p class="text-gray-400 mb-4">
@@ -234,7 +265,8 @@
                         <i class="fas fa-heartbeat"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/red/white?text=Cardio+Class" alt="Intense Cardio" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/red/white?text=Cardio+Class" alt="Intense Cardio"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">Cardio Intensivo</h3>
                     <p class="text-gray-400 mb-4">
@@ -269,7 +301,8 @@
                         <i class="fas fa-spa"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/green/white?text=Yoga+Session" alt="Yoga and Mindfulness" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/green/white?text=Yoga+Session" alt="Yoga and Mindfulness"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">Yoga y Mindfulness</h3>
                     <p class="text-gray-400 mb-4">
@@ -304,11 +337,13 @@
                         <i class="fas fa-running"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/purple/white?text=CrossFit+Workout" alt="CrossFit Workout" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/purple/white?text=CrossFit+Workout"
+                            alt="CrossFit Workout" class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">CrossFit</h3>
                     <p class="text-gray-400 mb-4">
-                        Entrenamiento funcional de alta intensidad que combina levantamiento de pesas y ejercicios cardiovasculares.
+                        Entrenamiento funcional de alta intensidad que combina levantamiento de pesas y ejercicios
+                        cardiovasculares.
                     </p>
                     <div class="mb-4">
                         <div class="flex justify-between text-sm mb-1">
@@ -339,7 +374,8 @@
                         <i class="fas fa-swimmer"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/cyan/white?text=Swimming+Pool" alt="Swimming Training" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/cyan/white?text=Swimming+Pool" alt="Swimming Training"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">Natación</h3>
                     <p class="text-gray-400 mb-4">
@@ -374,7 +410,8 @@
                         <i class="fas fa-weight"></i>
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/pink/white?text=Powerlifting" alt="Powerlifting Training" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/pink/white?text=Powerlifting" alt="Powerlifting Training"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-3">Powerlifting</h3>
                     <p class="text-gray-400 mb-4">
@@ -410,25 +447,29 @@
     <section id="trainers" class="section-padding">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Nuestros <span class="gradient-text">Entrenadores</span></h2>
+                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Nuestros <span
+                        class="gradient-text">Entrenadores</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto mt-6">
                     Profesionales certificados con años de experiencia
                 </p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Trainer 1 -->
                 <div class="trainer-card">
                     <div class="trainer-card-inner">
                         <div class="trainer-front glass-effect rounded-2xl p-6 text-center">
-                            <img src="https://placehold.co/150x150/orange/white?text=Trainer" alt="Carlos Mendoza - Personal Trainer" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+                            <img src="https://placehold.co/150x150/orange/white?text=Trainer"
+                                alt="Carlos Mendoza - Personal Trainer"
+                                class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
                             <h3 class="text-xl font-semibold">Carlos Mendoza</h3>
                             <p class="text-orange-400">Entrenador Personal</p>
                         </div>
                         <div class="trainer-back">
                             <div>
                                 <h3 class="text-xl font-semibold mb-2">Carlos Mendoza</h3>
-                                <p class="text-sm mb-3">Especialista en entrenamiento funcional y nutrición deportiva</p>
+                                <p class="text-sm mb-3">Especialista en entrenamiento funcional y nutrición deportiva
+                                </p>
                                 <div class="flex justify-center space-x-4">
                                     <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
                                     <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
@@ -443,7 +484,9 @@
                 <div class="trainer-card">
                     <div class="trainer-card-inner">
                         <div class="trainer-front glass-effect rounded-2xl p-6 text-center">
-                            <img src="https://placehold.co/150x150/green/white?text=Yoga+Instr" alt="María González - Yoga Instructor" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+                            <img src="https://placehold.co/150x150/green/white?text=Yoga+Instr"
+                                alt="María González - Yoga Instructor"
+                                class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
                             <h3 class="text-xl font-semibold">María González</h3>
                             <p class="text-green-400">Yoga Instructor</p>
                         </div>
@@ -465,7 +508,9 @@
                 <div class="trainer-card">
                     <div class="trainer-card-inner">
                         <div class="trainer-front glass-effect rounded-2xl p-6 text-center">
-                            <img src="https://placehold.co/150x150/blue/white?text=Nutritionist" alt="Roberto Silva - Nutritionist" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+                            <img src="https://placehold.co/150x150/blue/white?text=Nutritionist"
+                                alt="Roberto Silva - Nutritionist"
+                                class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
                             <h3 class="text-xl font-semibold">Roberto Silva</h3>
                             <p class="text-blue-400">Nutricionista</p>
                         </div>
@@ -487,7 +532,9 @@
                 <div class="trainer-card">
                     <div class="trainer-card-inner">
                         <div class="trainer-front glass-effect rounded-2xl p-6 text-center">
-                            <img src="https://placehold.co/150x150/purple/white?text=CrossFit+Coach" alt="Laura Ramírez - CrossFit Coach" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+                            <img src="https://placehold.co/150x150/purple/white?text=CrossFit+Coach"
+                                alt="Laura Ramírez - CrossFit Coach"
+                                class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
                             <h3 class="text-xl font-semibold">Laura Ramírez</h3>
                             <p class="text-purple-400">CrossFit Coach</p>
                         </div>
@@ -512,16 +559,18 @@
     <section id="schedule" class="section-padding bg-gray-800">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Horarios <span class="gradient-text">Disponibles</span></h2>
+                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Horarios <span
+                        class="gradient-text">Disponibles</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto mt-6">
                     Consulta los horarios de clases y sesiones disponibles
                 </p>
             </div>
-            
+
             <div class="max-w-4xl mx-auto">
                 <div class="glass-effect rounded-2xl overflow-hidden">
                     <div class="p-4 bg-gradient-to-r from-gray-700 to-gray-800">
-                        <img src="https://placehold.co/800x200/red/white?text=Group+Exercise" alt="Group Exercise Activity" class="w-full h-48 object-cover rounded-lg">
+                        <img src="https://placehold.co/800x200/red/white?text=Group+Exercise"
+                            alt="Group Exercise Activity" class="w-full h-48 object-cover rounded-lg">
                     </div>
                     <table class="w-full">
                         <thead>
@@ -574,17 +623,19 @@
     <section id="pricing" class="section-padding">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Planes <span class="gradient-text">de Membresía</span></h2>
+                <h2 class="text-4xl font-bold mb-4 muscle-icon inline-block">Planes <span class="gradient-text">de
+                        Membresía</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto mt-6">
                     Elige el plan que mejor se adapte a tus necesidades
                 </p>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                 <!-- Basic Plan -->
                 <div class="fitness-card glass-effect rounded-2xl p-8 text-center">
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment" alt="Basic Gym Equipment" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment" alt="Basic Gym Equipment"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-4">Básico</h3>
                     <div class="text-5xl font-bold mb-4">$29<span class="text-xl">/mes</span></div>
@@ -610,18 +661,21 @@
                             Área VIP
                         </li>
                     </ul>
-                    <button class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    <button
+                        class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition">
                         Seleccionar Plan
                     </button>
                 </div>
 
                 <!-- Premium Plan -->
                 <div class="fitness-card glass-effect rounded-2xl p-8 text-center border-2 border-orange-500 relative">
-                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    <div
+                        class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
                         POPULAR
                     </div>
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment" alt="Premium Gym Equipment" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment"
+                            alt="Premium Gym Equipment" class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-4">Premium</h3>
                     <div class="text-5xl font-bold mb-4">$59<span class="text-xl">/mes</span></div>
@@ -647,7 +701,8 @@
                             Nutricionista
                         </li>
                     </ul>
-                    <button class="w-full bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    <button
+                        class="w-full bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition">
                         Seleccionar Plan
                     </button>
                 </div>
@@ -655,7 +710,8 @@
                 <!-- Elite Plan -->
                 <div class="fitness-card glass-effect rounded-2xl p-8 text-center">
                     <div class="mb-4">
-                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment" alt="Elite Gym Equipment" class="w-full h-40 object-cover rounded-lg">
+                        <img src="https://placehold.co/600x200/gray/white?text=Gym+Equipment" alt="Elite Gym Equipment"
+                            class="w-full h-40 object-cover rounded-lg">
                     </div>
                     <h3 class="text-2xl font-semibold mb-4">Elite</h3>
                     <div class="text-5xl font-bold mb-4">$99<span class="text-xl">/mes</span></div>
@@ -681,7 +737,8 @@
                             Consultas con nutricionista
                         </li>
                     </ul>
-                    <button class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    <button
+                        class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition">
                         Seleccionar Plan
                     </button>
                 </div>
@@ -698,30 +755,35 @@
                     ¿Listo para comenzar tu transformación? Visítanos o escríbenos
                 </p>
             </div>
-            
+
             <div class="max-w-4xl mx-auto">
                 <div class="mb-6">
-                    <img src="https://placehold.co/800x300/green/white?text=Fitness+Motivation" alt="Fitness Motivation" class="w-full h-64 object-cover rounded-2xl">
+                    <img src="https://placehold.co/800x300/green/white?text=Fitness+Motivation" alt="Fitness Motivation"
+                        class="w-full h-64 object-cover rounded-2xl">
                 </div>
                 <form class="glass-effect p-8 rounded-2xl">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label class="block text-gray-300 mb-2">Nombre</label>
-                            <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
+                            <input type="text"
+                                class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
                         </div>
                         <div>
                             <label class="block text-gray-300 mb-2">Email</label>
-                            <input type="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
+                            <input type="email"
+                                class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label class="block text-gray-300 mb-2">Teléfono</label>
-                            <input type="tel" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
+                            <input type="tel"
+                                class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
                         </div>
                         <div>
                             <label class="block text-gray-300 mb-2">Objetivo Fitness</label>
-                            <select class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
+                            <select
+                                class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500">
                                 <option value="">Selecciona un objetivo</option>
                                 <option value="weight-loss">Perder peso</option>
                                 <option value="muscle-gain">Ganar músculo</option>
@@ -733,9 +795,11 @@
                     </div>
                     <div class="mb-6">
                         <label class="block text-gray-300 mb-2">Mensaje</label>
-                        <textarea rows="5" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500"></textarea>
+                        <textarea rows="5"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold py-4 px-6 rounded-lg hover:opacity-90 transition">
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold py-4 px-6 rounded-lg hover:opacity-90 transition">
                         Enviar Consulta
                     </button>
                 </form>
@@ -748,7 +812,8 @@
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
-                    <h3 class="text-2xl font-bold gradient-text mb-4">Fit<span class="text-orange-400">Strong</span></h3>
+                    <h3 class="text-2xl font-bold gradient-text mb-4">Fit<span class="text-orange-400">Strong</span>
+                    </h3>
                     <p class="text-gray-400">
                         Tu destino para transformar cuerpo y mente.
                     </p>
@@ -765,7 +830,8 @@
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Programas</h4>
                     <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Entrenamiento Personal</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Entrenamiento Personal</a>
+                        </li>
                         <li><a href="#" class="text-gray-400 hover:text-white transition">Yoga</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white transition">CrossFit</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white transition">Cardio</a></li>
@@ -985,73 +1051,93 @@
                     toggleActions: "play none none reverse"
                 }
             });
-        });
 
-        // Efecto de scroll indicator
-        const scrollIndicator = document.createElement('div');
-        scrollIndicator.innerHTML = '<i class="fas fa-chevron-down text-2xl"></i>';
-        scrollIndicator.classList.add('scroll-indicator', 'fixed', 'bottom-8', 'left-1/2', 'transform', '-translate-x-1/2', 'animate-bounce', 'z-50');
-        scrollIndicator.style.color = '#ef4444';
-        document.body.appendChild(scrollIndicator);
 
-        gsap.to(scrollIndicator, {
-            y: -20,
-            duration: 1,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut"
-        });
+            // Efecto de scroll indicator
+            const scrollIndicator = document.createElement('div');
+            scrollIndicator.innerHTML = '<i class="fas fa-chevron-down text-2xl"></i>';
+            scrollIndicator.classList.add('scroll-indicator', 'fixed', 'bottom-8', 'left-1/2', 'transform', '-translate-x-1/2', 'animate-bounce', 'z-50');
+            scrollIndicator.style.color = '#ef4444';
+            document.body.appendChild(scrollIndicator);
 
-        // Remover el indicador cuando se hace scroll
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                gsap.to(scrollIndicator, {
-                    opacity: 0,
-                    duration: 0.5,
-                    onComplete: () => {
-                        scrollIndicator.style.display = 'none';
-                    }
-                });
-            } else {
-                scrollIndicator.style.display = 'block';
-                gsap.to(scrollIndicator, { opacity: 1, duration: 0.5 });
-            }
-        });
-
-        // Efecto de pulsación para los iconos de programas
-        gsap.utils.toArray('.fitness-card .text-4xl').forEach(icon => {
-            gsap.to(icon, {
-                scale: 1.2,
+            gsap.to(scrollIndicator, {
+                y: -20,
                 duration: 1,
                 repeat: -1,
                 yoyo: true,
-                ease: "sine.inOut",
-                scrollTrigger: {
-                    trigger: icon,
-                    start: "top 90%",
-                    toggleActions: "play none none reverse"
+                ease: "sine.inOut"
+            });
+
+            // Remover el indicador cuando se hace scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    gsap.to(scrollIndicator, {
+                        opacity: 0,
+                        duration: 0.5,
+                        onComplete: () => {
+                            scrollIndicator.style.display = 'none';
+                        }
+                    });
+                } else {
+                    scrollIndicator.style.display = 'block';
+                    gsap.to(scrollIndicator, { opacity: 1, duration: 0.5 });
                 }
+            });
+
+            // Efecto de pulsación para los iconos de programas
+            gsap.utils.toArray('.fitness-card .text-4xl').forEach(icon => {
+                gsap.to(icon, {
+                    scale: 1.2,
+                    duration: 1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    scrollTrigger: {
+                        trigger: icon,
+                        start: "top 90%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+
+            // Efecto para las tarjetas de entrenadores
+            gsap.utils.toArray('.trainer-card').forEach(trainer => {
+                gsap.fromTo(trainer,
+                    { opacity: 0, y: 50, rotationY: -180 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        rotationY: 0,
+                        duration: 1,
+                        ease: "back.out(1.7)",
+                        scrollTrigger: {
+                            trigger: trainer,
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
             });
         });
 
-        // Efecto para las tarjetas de entrenadores
-        gsap.utils.toArray('.trainer-card').forEach(trainer => {
-            gsap.fromTo(trainer,
-                { opacity: 0, y: 50, rotationY: -180 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    rotationY: 0,
-                    duration: 1,
-                    ease: "back.out(1.7)",
-                    scrollTrigger: {
-                        trigger: trainer,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    }
-                }
-            );
-        });
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('button.md\\:hidden');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking a link
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
     </script>
 </body>
+
 </html>
